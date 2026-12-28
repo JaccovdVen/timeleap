@@ -212,8 +212,8 @@ body:has(#bg.stil) #toast{animation:none}
 @keyframes omlaag{0%{top:0;translate:0 -100%}25.64%,100%{top:100%;translate:0 0}}
 
 #prefs .priv{margin:8px 0 0;font-size:.85rem;color:var(--soft)}
-</style>
-<style>
+
+
 @media(max-width:700px){
 body{--tw:clamp(50px,16.5vw,70px)}
 #bg .buis.l{left:2px}#bg .buis.r{right:2px}
@@ -294,8 +294,50 @@ main:has(.slots){max-width:calc(100% - 2 * var(--tw) - 16px)!important}
 
 .marks .wrong::after{content:" ✗";font-weight:700;color:var(--bad)}
 .marks .right::after{content:" ✓";font-weight:700;color:var(--good)}
-.rank{margin-top:10px;font-size:.85rem;text-align:center}
-.rank progress{display:block;width:200px;max-width:100%;height:8px;margin:4px auto;accent-color:#5fd3f3}
+/* rangkaart op het startscherm */
+.home #game #rank{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 12px;width:min(100%,340px);margin:14px 0 0;padding:10px 12px;border:4px solid var(--line);border-radius:0;box-shadow:4px 4px 0 #000a;font-size:.85rem;line-height:1.3;text-align:left}
+#rank:hover,#rank:focus-visible{background:#1f3a5c}
+#rank svg{width:42px;height:56px}
+#rank>span{grid-column:1/-1}
+#rank>.wie{grid-column:2;min-width:0;overflow-wrap:anywhere}
+#rank .wie b{display:block;font-size:1.2rem}
+.balk{display:block;height:20px;padding:2px;border:3px solid var(--ink);background:#06121f}
+.balk i{display:block;height:100%;background:repeating-linear-gradient(90deg,#5fd3f3 0 8px,#2f8fb0 8px 10px)}
+#rank .meer{color:var(--line);font-weight:700;text-decoration:underline}
+/* rangpagina: tijdlijn van alle rangen */
+.ranks{list-style:none;max-width:560px;margin:0 auto 24px;padding:0;text-align:left}
+.ranks li{position:relative;display:flex;align-items:center;gap:12px;margin:0 0 14px 26px;padding:10px;background:var(--panel);border:3px solid var(--line)}
+.ranks li::before{content:"";position:absolute;left:-26px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--line);z-index:1}
+.ranks li::after{content:"";position:absolute;left:-21px;top:-6px;bottom:-20px;width:4px;background:var(--line)}
+.ranks li:first-child::after{top:50%}
+.ranks li:last-child::after{bottom:50%}
+.ranks svg{flex:none;width:48px;height:64px}
+.ranks li>div{min-width:0;overflow-wrap:anywhere}
+.ranks span{display:block;font-size:.9rem}
+.ranks .naam{font-size:1.2rem}
+.ranks .stand{font-weight:700}
+.ranks .gehaald .stand{color:var(--good)}
+.ranks .huidig{border:6px solid #ffd23f}
+.ranks .huidig .stand{color:#ffd23f}
+.ranks .huidig::before{left:-32px;width:20px;height:20px;margin-top:-10px;background:#ffd23f}
+.ranks .huidig::after{left:-24px}
+.ranks .dicht{border-style:dashed}
+.ranks .dicht::before{background:var(--bg);border:3px solid var(--line)}
+.ranks .dicht svg,.looks button:disabled svg{filter:grayscale(1);opacity:.55}
+.uitleg{max-width:560px;margin:0 auto 24px;padding:4px 16px;background:var(--panel);border:3px solid var(--line);text-align:left}
+.uitleg ul{padding-left:20px}
+/* punten na een potje */
+.pot{max-width:420px;margin:0 auto 16px;padding:10px 14px;background:var(--panel);color:var(--ink);border:3px solid var(--line)}
+.pot strong{display:block;font-size:1.6rem;color:#ffd23f}
+.pot ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:4px 0 0;padding:0;font-size:.9rem}
+#game .pot p{margin:8px 0 0;padding-top:8px;border-top:2px dashed var(--line)}
+.pot p span{display:block;font-size:.9rem}
+/* melding van een nieuwe rang */
+#toast.rang{--r:#ffd23f;max-width:min(340px,calc(100% - 12px))}
+#toast.rang:popover-open{display:flex;align-items:center;gap:12px}
+#toast.rang svg{flex:none;width:48px;height:64px}
+#toast.rang b{font-size:1.2rem}
+#toast.rang span{font-size:.85rem}
 .confetti{position:fixed;top:-12px;width:8px;height:8px;z-index:50;pointer-events:none}
 .leap{position:fixed;inset:0;margin:auto;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(#fff,#5fd3f3 40%,#0000 70%);z-index:40;pointer-events:none}
 .bijna{color:#ffd23f;font-weight:700}
@@ -321,6 +363,10 @@ main:has(.slots){max-width:calc(100% - 2 * var(--tw) - 16px)!important}
 .looks button[aria-pressed="true"]{border-width:4px;font-weight:700}
 .looks .zeld{color:var(--r)}
 .looks svg{width:36px;height:48px}.looks small{font-size:.75rem}
+#game h3{margin:16px 0 8px}
+/* vergrendelde vakjes blijven goed leesbaar */
+.looks button:disabled{opacity:1;border-style:dashed;color:var(--soft)}
+.looks button:disabled small:last-child{color:var(--ink);font-size:.85rem}
 .grip{display:none}
 @media(pointer:coarse){#list .card{touch-action:auto;cursor:auto}#list .grip{display:flex;align-items:center;align-self:stretch;touch-action:none;cursor:grab;color:var(--soft);font-size:1.5rem;padding:0 6px}#list .card.locked .grip{visibility:hidden}}
 @media(min-width:701px){#list:not(.vert) .grip{justify-content:center}}
@@ -429,7 +475,12 @@ nl:{
   modeHead:"Game mode (tik om te wisselen)",descEndless:"Elke ronde één kaart meer, tot je een fout maakt.",descXmas:"Kerstkaarten op de juiste plek. Je hebt drie levens.",descBuild:"Schuif steeds één kaart op de juiste plek. Je hebt drie levens.",descRounds:"Vijf rondes: zet de kaarten van oud naar nieuw.",
   // home
   tagline:"Zet bekende gebeurtenissen op volgorde.",play:"Speel",dailyPlayed:n=>`Daily gespeeld: ${n}/5`,dailyResume:n=>`Daily (verder: ronde ${n})`,daily:"Daily",records:"🏆 Records",album:"Album",allCards:"Alle kaartjes",looksBtn:"🎨 Achtergronden",shareDaily:"📤 Deel Daily",
-  rank:"Rang",points:"punten",toNext:(n,r)=>`nog ${n} tot ${r}`,progressTo:r=>`Voortgang naar ${r}`,
+  points:"punten",toNext:(n,r)=>`nog ${n} punten tot ${r}`,topRank:"Je hebt de hoogste rang bereikt!",allRanks:"Bekijk alle rangen",
+  // rangpagina en punten na een potje
+  backHome:"Terug naar startscherm",ranksTitle:"Rangen",youHave:n=>`Je hebt <b>${n} punten</b>.`,rankNow:"★ Jouw rang nu",toGo:n=>`Nog ${n} punten`,bgLabel:"Achtergrond",bgOne:"achtergrond",figLabel:n=>n===1?"Poppetje":"Poppetjes",kept:"al van jou",
+  earnTitle:"Zo verdien je punten",earnList:p=>[`<b>+${p.kaart}</b> per nieuw kaartje in je album`,`<b>+${p.ronde}</b> per gehaalde ronde`,`<b>+${p.winst}</b> voor een gewonnen potje`,`<b>+${p.daily}</b> extra voor een gewonnen Daily`,`<b>+${p.goed}</b> per goed kaartje in Endless, Tijdlijn bouwen en Kerst`],earnNote:"Je krijgt punten meteen. Stoppen of verliezen kost je niets.",
+  potParts:{kaart:n=>`${n} ${n===1?"nieuw kaartje":"nieuwe kaartjes"}`,ronde:n=>`${n} ${n===1?"ronde":"rondes"} gehaald`,winst:()=>"Gewonnen",daily:()=>"Daily-bonus",goed:n=>`${n} ${n===1?"goed kaartje":"goede kaartjes"}`},
+  newRank:"🎉 Nieuwe rang",unlocked:"Vrijgespeeld",
   factPre:"Feitje: ",
   facts:["Charles Darwin en Abraham Lincoln zijn op dezelfde dag geboren: 12 februari 1809.","Anne Frank en Martin Luther King zijn allebei in 1929 geboren.","In 1969 liep de mens op de maan en was ook het festival Woodstock.","In 1453 viel Constantinopel en eindigde de Honderdjarige Oorlog.","In 1903 vlogen de gebroeders Wright en werd de eerste Tour de France gereden.","In 1889 was de Eiffeltoren klaar en werd Nintendo opgericht.","Shakespeare en Cervantes overleden allebei in 1616.","Cleopatra leefde dichter bij de maanlanding dan bij de bouw van de grote piramide van Gizeh."],
   // spel
@@ -458,7 +509,8 @@ nl:{
     kerst:["Kerstgeest","Win de Kerstmodus op 25 of 26 december"]},
   // achtergronden en poppetjes
   bgTitle:"Achtergronden",yourRank:"Jouw rang",whoTitle:"Wie komt er langs op het startscherm?",whoText:"Kies er zoveel als je wilt. Zonder keuze komt iedereen langs.",everyone:"Iedereen",
-  ranks:["Holbewoner","Romein","Ridder","Viking","Piraat","Astronaut"],
+  feats:"Prestaties",lockNeed:{album25:"25% van je album",album50:"50% van je album",album100:"100% van je album",dreef5:"5 keer op rij winnen",adem12:"Endless: 12 kaarten"},
+  ranks:["Holbewoner","Romein","Viking","Ridder","Piraat","Astronaut"],
   bgs:{"":"Tijdmachine",oud:"Tempel",midden:"Kasteel",nieuw:"Skyline",mix:"Wormgat",endless:"Sterrenweg"},
   figs:{holbewoner:"Holbewoner",dino:"Dino",romein:"Romein",farao:"Farao",ridder:"Ridder",viking:"Viking",piraat:"Piraat",astronaut:"Astronaut",zakenman:"Zakenman",samoerai:"Samoerai",uitvinder:"Uitvinder",robot:"Robot",mammoet:"Mammoet",mozart:"Mozart",duiker:"Duiker",kerstman:"Kerstman",nar:"Nar",tijd:"Grootvader Tijd"},
   // album en alle kaartjes
@@ -481,7 +533,11 @@ en:{
   modes:{oud:"1000 BC – 499",midden:"500 – 1799",nieuw:"1800 – now",mix:"Time Traveller",endless:"Endless mode",build:"Build the timeline",kerst:"Christmas mode 🎄"},
   modeHead:"Game mode (tap to change)",descEndless:"One more card every round, until you make a mistake.",descXmas:"Put Christmas cards in the right place. You have three lives.",descBuild:"Slide one card at a time into the right place. You have three lives.",descRounds:"Five rounds: put the cards in order from old to new.",
   tagline:"Put famous events in order.",play:"Play",dailyPlayed:n=>`Daily played: ${n}/5`,dailyResume:n=>`Daily (resume: round ${n})`,daily:"Daily",records:"🏆 Records",album:"Album",allCards:"All cards",looksBtn:"🎨 Backgrounds",shareDaily:"📤 Share Daily",
-  rank:"Rank",points:"points",toNext:(n,r)=>`${n} to go until ${r}`,progressTo:r=>`Progress towards ${r}`,
+  points:"points",toNext:(n,r)=>`${n} points to go until ${r}`,topRank:"You've reached the highest rank!",allRanks:"View all ranks",
+  backHome:"Back to home screen",ranksTitle:"Ranks",youHave:n=>`You have <b>${n} points</b>.`,rankNow:"★ Your rank now",toGo:n=>`${n} points to go`,bgLabel:"Background",bgOne:"background",figLabel:n=>n===1?"Character":"Characters",kept:"already yours",
+  earnTitle:"How to earn points",earnList:p=>[`<b>+${p.kaart}</b> for each new card in your album`,`<b>+${p.ronde}</b> for each round completed`,`<b>+${p.winst}</b> for winning a game`,`<b>+${p.daily}</b> extra for winning the Daily`,`<b>+${p.goed}</b> for each correct card in Endless, Build the timeline and Christmas`],earnNote:"You get points straight away. Stopping or losing costs you nothing.",
+  potParts:{kaart:n=>`${n} new ${n===1?"card":"cards"}`,ronde:n=>`${n} ${n===1?"round":"rounds"} completed`,winst:()=>"Won",daily:()=>"Daily bonus",goed:n=>`${n} correct ${n===1?"card":"cards"}`},
+  newRank:"🎉 New rank",unlocked:"Unlocked",
   factPre:"Fun fact: ",
   facts:["Charles Darwin and Abraham Lincoln were born on the same day: 12 February 1809.","Anne Frank and Martin Luther King were both born in 1929.","In 1969 people walked on the Moon and the Woodstock festival took place.","In 1453 Constantinople fell and the Hundred Years' War ended.","In 1903 the Wright brothers flew and the first Tour de France was held.","In 1889 the Eiffel Tower was finished and Nintendo was founded.","Shakespeare and Cervantes both died in 1616.","Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid of Giza."],
   recordCards:n=>`Record: ${n?n+(n===1?" card":" cards"):"none yet"}`,endlessCards:n=>`Endless: ${n} cards`,roundOf:n=>`Round ${n} of 5`,winsRow:n=>`Wins in a row: ${n}`,
@@ -506,7 +562,8 @@ en:{
     bijna1:["So close","Put two cards that are 1 year apart in the wrong order"],bijna5:["Unlucky","Put two cards that are 1 year apart in the wrong order 3 times"],bijna15:["Truly unlucky","Put two cards that are 1 year apart in the wrong order 5 times"],
     kerst:["Christmas spirit","Win Christmas mode on 25 or 26 December"]},
   bgTitle:"Backgrounds",yourRank:"Your rank",whoTitle:"Who drops by on the home screen?",whoText:"Pick as many as you like. If you pick none, everyone drops by.",everyone:"Everyone",
-  ranks:["Caveman","Roman","Knight","Viking","Pirate","Astronaut"],
+  feats:"Achievements",lockNeed:{album25:"25% of your album",album50:"50% of your album",album100:"100% of your album",dreef5:"Win 5 in a row",adem12:"Endless: 12 cards"},
+  ranks:["Caveman","Roman","Viking","Knight","Pirate","Astronaut"],
   bgs:{"":"Time machine",oud:"Temple",midden:"Castle",nieuw:"Skyline",mix:"Wormhole",endless:"Star road"},
   figs:{holbewoner:"Caveman",dino:"Dino",romein:"Roman",farao:"Pharaoh",ridder:"Knight",viking:"Viking",piraat:"Pirate",astronaut:"Astronaut",zakenman:"Businessman",samoerai:"Samurai",uitvinder:"Inventor",robot:"Robot",mammoet:"Mammoth",mozart:"Mozart",duiker:"Diver",kerstman:"Santa Claus",nar:"Jester",tijd:"Father Time"},
   albumTitle:(a,b)=>`Album: ${a} of ${b}`,era:"Era",allEras:"All eras",category:"Category",allCats:"All categories",collected:"Collected",everyCard:"All cards",onlyOwn:"Collected only",countOwn:(a,b)=>`${a} of ${b} collected`,noCards:"No cards in this selection.",
@@ -551,7 +608,7 @@ const CARDS_EN={
 "Wetboek van Justinianus":["Code of Justinian", "The Byzantine emperor Justinian had all Roman laws gathered into one clear legal code."],
 "Hagia Sophia ingewijd":["Hagia Sophia consecrated", "This giant church with its famous dome was completed in Constantinople on the orders of Emperor Justinian."],
 "Alfred de Grote wordt koning":["Alfred the Great becomes king", "This English ruler successfully led the resistance against the invading Vikings."],
-"Schisma tussen oost en west":["East-West Schism", "The Christian church split for good into the Roman Catholic and the Eastern Orthodox Church."],
+"Schisma tussen oost en west":["East-West Schism", "This is seen as the start of the split between the Roman Catholic and the Eastern Orthodox Church."],
 "Eerste Kruistocht vertrekt":["First Crusade sets out", "Answering the pope's call, armies of European knights marched to the Middle East to capture Jerusalem."],
 "Dzjengis Khan wordt leider van de Mongolen":["Genghis Khan becomes leader of the Mongols", "Under his leadership the Mongol tribes forged the largest contiguous empire in history."],
 "Marco Polo vertrekt naar China":["Marco Polo leaves for China", "The Venetian merchant set off on his famous journey along the Silk Road to the court of the Mongol emperor."],
@@ -605,7 +662,7 @@ const CARDS_EN={
 "D-Day":["D-Day", "On 6 June Allied troops landed on the beaches of Normandy to liberate Western Europe."],
 "Atoombom op Hiroshima":["Atomic bomb on Hiroshima", "On 6 August the United States dropped the first atomic bomb used in war on Japan."],
 "Indonesië roept de onafhankelijkheid uit":["Indonesia declares independence", "Sukarno read the declaration by which his country broke free from colonial rule."],
-"Oprichting van de Verenigde Naties":["Founding of the United Nations", "Fifty countries signed a charter to safeguard world peace."],
+"Oprichting van de Verenigde Naties":["Founding of the United Nations", "A new organisation of countries was launched to safeguard world peace.", "Fifty countries signed the charter in June 1945 and it took effect on 24 October."],
 "Universele Verklaring van de Rechten van de Mens":["Universal Declaration of Human Rights", "The United Nations adopted a worldwide declaration of basic rights for every person."],
 "Eerste beklimming van de Mount Everest":["First ascent of Mount Everest", "Edmund Hillary and Tenzing Norgay were the first people to reach the top of the world's highest mountain."],
 "Rosa Parks weigert op te staan":["Rosa Parks refuses to give up her seat", "By refusing to give her bus seat to a white passenger, she became a symbol of the civil rights movement."],
@@ -615,7 +672,7 @@ const CARDS_EN={
 "Suriname wordt onafhankelijk":["Suriname becomes independent", "On 25 November Suriname broke away from the Kingdom of the Netherlands for good."],
 "Eerste reageerbuisbaby geboren":["First test-tube baby born", "Louise Brown was born after the first successful fertilisation outside the human body."],
 "Muziekzender MTV begint":["Music channel MTV launches", "The first TV channel showing non-stop music videos went on air in the US."],
-"Apple presenteert de Macintosh":["Apple unveils the Macintosh", "Apple launched an affordable computer with a graphical screen and a mouse."],
+"Apple presenteert de Macintosh":["Apple unveils the Macintosh", "Apple launched a computer with a graphical screen and a mouse."],
 "Nederland wordt Europees kampioen voetbal":["The Netherlands win the European Football Championship", "The Dutch team won the European Championship in Germany by beating the Soviet Union in the final."],
 "Sovjet-Unie houdt op te bestaan":["The Soviet Union ceases to exist", "The communist superpower broke up into fifteen independent countries."],
 "Nelson Mandela wordt president":["Nelson Mandela becomes president", "A former political prisoner became South Africa's first Black president."],
@@ -655,7 +712,7 @@ const CARDS_EN={
 "Slag bij Poitiers":["Battle of Poitiers", "The Frankish leader Charles Martel stopped an advancing Arab army in France."],
 "Verdrag van Verdun":["Treaty of Verdun", "Charlemagne's grandsons divided the vast Frankish Empire into three separate parts."],
 "Otto I tot keizer gekroond":["Otto I crowned emperor", "The pope placed an imperial crown on this German king's head in Rome."],
-"Tocht naar Canossa":["Walk to Canossa", "The German emperor Henry IV stood in the snow to beg the pope's forgiveness."],
+"Tocht naar Canossa":["Walk to Canossa", "The German king Henry IV stood in the snow to beg the pope's forgiveness."],
 "De pest bereikt Europa":["The plague reaches Europe", "The Black Death arrived in southern Europe by ship and cost millions of Europeans their lives."],
 "Slag bij Azincourt":["Battle of Agincourt", "English archers inflicted a heavy defeat on the French army of knights."],
 "Vasco da Gama bereikt India":["Vasco da Gama reaches India", "The Portuguese explorer completed the first sea voyage from Europe around southern Africa to India."],
@@ -709,7 +766,7 @@ const CARDS_EN={
 "Geboorte van Charles Darwin":["Birth of Charles Darwin", "The British biologist of evolutionary theory was born on the same day as Abraham Lincoln.", "Abraham Lincoln was born on the same day."],
 "Slag bij Waterloo":["Battle of Waterloo", "In what is now Belgium, the French emperor Napoleon suffered his final military defeat.", "It was Napoleon's last battle."],
 "Geboorte van Vincent van Gogh":["Birth of Vincent van Gogh", "The famous painter of Sunflowers, among other works, was born in Zundert in Brabant.", "He was born in Zundert."],
-"Darwins Origin of Species verschijnt":["Darwin's On the Origin of Species published", "Charles Darwin published his ground-breaking book on evolution by natural selection.", "The first print run was quickly taken up by booksellers."],
+"Darwins Origin of Species verschijnt":["Darwin's On the Origin of Species published", "Charles Darwin published his ground-breaking book on evolution by natural selection.", "The first print run was quickly taken up by booksellers. 22 November is also given as the publication date."],
 "Sterfte van Abraham Lincoln":["Death of Abraham Lincoln", "The American president was shot during a play in a theatre.", "He had been shot in a theatre the evening before."],
 "Geboorte van Marie Curie":["Birth of Marie Curie", "The Polish researcher of radioactivity was born; she later won two Nobel Prizes.", "She won Nobel Prizes in two different sciences."],
 "Bell krijgt patent op de telefoon":["Bell patents the telephone", "Alexander Graham Bell officially registered his invention of the talking telephone.", "Elisha Gray was working on a similar idea."],
@@ -729,7 +786,7 @@ const CARDS_EN={
 "Lancering van Spoetnik 1":["Launch of Sputnik 1", "The Soviet Union put the first human-made satellite into orbit around the earth.", "It was the first artificial moon."],
 "Joeri Gagarin als eerste mens in de ruimte":["Yuri Gagarin becomes the first human in space", "The cosmonaut was the first person to fly around the earth.", "His flight went once around the earth."],
 "Sterfte van John F. Kennedy":["Death of John F. Kennedy", "The American president was shot dead during a motorcade in Dallas on 22 November.", "He was shot in Dallas."],
-"Eerste harttransplantatie van mens op mens":["First human-to-human heart transplant", "Surgeon Christiaan Barnard performed the first successful transplant of a human donor heart in Cape Town.", "Christiaan Barnard performed it in Cape Town."],
+"Eerste harttransplantatie van mens op mens":["First human-to-human heart transplant", "Surgeon Christiaan Barnard performed the first transplant of a human donor heart in Cape Town. The patient lived for another 18 days.", "Christiaan Barnard performed it in Cape Town."],
 "Eerste maanlanding":["First Moon landing", "When the lunar module Eagle landed on 20 July, people walked on the Moon for the first time.", "The landing craft was called Eagle."],
 "Eerste openbare gesprek met een mobiele telefoon":["First public call on a mobile phone", "Martin Cooper phoned a competitor from a New York street with the very first handheld phone.", "Martin Cooper called a competitor."],
 "Sterfte van Elvis Presley":["Death of Elvis Presley", "The American King of Rock 'n' Roll died on 16 August at his home, Graceland.", "He died at his home, Graceland."],
@@ -768,7 +825,7 @@ const CARDS_EN={
 "Start bouw van de Notre-Dame van Parijs":["Construction of Notre-Dame de Paris begins", "In the heart of Paris, builders laid the first stones of a great Gothic cathedral."],
 "Vierde Kruistocht plundert Constantinopel":["Fourth Crusade sacks Constantinople", "Crusaders heading for the Holy Land took a Christian city instead."],
 "Eerste brillen in Noord-Italië":["First spectacles in northern Italy", "Italian craftsmen ground lenses that could be perched on the nose to help people read again.", "The year is approximate."],
-"Stichting van Tenochtitlan":["Founding of Tenochtitlan", "The Aztecs built their capital on islands in a lake in what is now Mexico."],
+"Stichting van Tenochtitlan":["Founding of Tenochtitlan", "The Aztecs built their capital on islands in a lake in what is now Mexico.", "1345 is also given as the founding year."],
 "Engelse kanonnen bij de Slag bij Crécy":["English cannons at the Battle of Crécy", "English troops used primitive metal gunpowder weapons in France."],
 "Val van de Yuan-dynastie in China":["Fall of the Yuan dynasty in China", "Chinese rebels drove out the Mongol rulers and founded the Ming dynasty."],
 "Verboden Stad in Peking grotendeels gereed":["Forbidden City in Beijing largely finished", "The Chinese emperor got a gigantic walled palace complex in his capital."],
@@ -826,7 +883,7 @@ const CARDS_EN={
 "Geboorte van Bill Gates":["Birth of Bill Gates", "The later co-founder of the software company Microsoft was born in Seattle."],
 "Operahuis van Sydney: start bouw":["Sydney Opera House: construction begins", "Work started in the harbour on a building with sail-shaped roofs."],
 "Laser voor het eerst werkend gedemonstreerd":["First working laser demonstrated", "An American physicist focused light into a single thin, intense beam."],
-"Eerste communicatiesatelliet (Telstar 1) gelanceerd":["First communications satellite (Telstar 1) launched", "This satellite relayed live television pictures across the Atlantic Ocean."],
+"Telstar 1 gelanceerd":["Telstar 1 launched", "This satellite carried the first television broadcast by satellite across the Atlantic Ocean."],
 "Eerste ARPANET-bericht verzonden":["First ARPANET message sent", "Two university computers in the US exchanged a first message over a new network."],
 "Eerste microprocessor (Intel 4004) uitgebracht":["First microprocessor (Intel 4004) released", "Engineers fitted a computer's processing unit onto one small chip."],
 "München: gijzeling op de Olympische Spelen":["Munich: hostage crisis at the Olympic Games", "Terrorists took Israeli athletes hostage in the Olympic village."],
@@ -922,7 +979,7 @@ const DATA=[
 ["0529","Wetboek van Justinianus",H,"","De Byzantijnse keizer Justinianus liet alle Romeinse wetten overzichtelijk bundelen in één wetboek."],
 ["0537-12-27","Hagia Sophia ingewijd",B,"","In Constantinopel werd deze reusachtige kerk met een beroemde koepel voltooid in opdracht van keizer Justinianus."],
 ["0871","Alfred de Grote wordt koning",H,"","Deze Engelse vorst leidde met succes het verzet tegen de invallende Vikingen."],
-["1054","Schisma tussen oost en west",H,"","De christelijke kerk scheurde definitief in de rooms-katholieke kerk en de oosters-orthodoxe kerk."],
+["1054","Schisma tussen oost en west",H,"","Dit geldt als het begin van de breuk tussen de rooms-katholieke kerk en de oosters-orthodoxe kerk."],
 ["1096","Eerste Kruistocht vertrekt",H,"","Europese ridderlegers trokken op oproep van de paus naar het Midden-Oosten om Jeruzalem te veroveren."],
 ["1206","Dzjengis Khan wordt leider van de Mongolen",H,"","Onder zijn leiding smeedden de Mongoolse stammen het grootste aaneengesloten wereldrijk uit de geschiedenis."],
 ["1271","Marco Polo vertrekt naar China",O,"","De Venetiaanse koopman begon aan zijn beroemde ontdekkingsreis over de Zijderoute naar het hof van de Mongoolse keizer."],
@@ -976,7 +1033,7 @@ const DATA=[
 ["1944-06-06","D-Day",H,"","Op 6 juni landden geallieerde troepen op de stranden van Normandië om West-Europa te bevrijden."],
 ["1945-08-06","Atoombom op Hiroshima",H,"","De Verenigde Staten wierpen op 6 augustus voor het eerst in de geschiedenis een atoombom in oorlogstijd af op Japan."],
 ["1945-08-17","Indonesië roept de onafhankelijkheid uit",H,"","Soekarno las de verklaring voor waarmee zijn land zich losmaakte van koloniaal bestuur."],
-["1945-10-24","Oprichting van de Verenigde Naties",H,"","Vijftig landen tekenden een handvest om de vrede in de wereld te bewaken."],
+["1945-10-24","Oprichting van de Verenigde Naties",H,"Het handvest werd in juni 1945 door vijftig landen getekend en ging op 24 oktober in.","Een nieuwe organisatie van landen ging van start om de vrede in de wereld te bewaken."],
 ["1948-12-10","Universele Verklaring van de Rechten van de Mens",H,"","De Verenigde Naties namen een wereldwijde verklaring aan met basisrechten die voor ieder mens gelden."],
 ["1953-05-29","Eerste beklimming van de Mount Everest",H,"","Edmund Hillary en Tenzing Norgay bereikten als eerste mensen de top van de hoogste berg ter wereld."],
 ["1955-12-01","Rosa Parks weigert op te staan",H,"","Door haar zitplaats in een Amerikaanse bus te weigeren aan een witte passagier werd ze een symbool van de burgerrechtenbeweging."],
@@ -986,7 +1043,7 @@ const DATA=[
 ["1975-11-25","Suriname wordt onafhankelijk",H,"","Op 25 november maakte Suriname zich definitief los van het Koninkrijk der Nederlanden."],
 ["1978-07-25","Eerste reageerbuisbaby geboren",O,"","Louise Brown kwam ter wereld na de eerste geslaagde bevruchting buiten het menselijk lichaam."],
 ["1981-08-01","Muziekzender MTV begint",M,"","In de VS ging de eerste televisiezender van start die non-stop muziekvideoclips uitzond."],
-["1984-01-24","Apple presenteert de Macintosh",O,"","Apple lanceerde een betaalbare computer met een grafisch scherm en een muis."],
+["1984-01-24","Apple presenteert de Macintosh",O,"","Apple lanceerde een computer met een grafisch scherm en een muis."],
 ["1988-06-25","Nederland wordt Europees kampioen voetbal",H,"","Oranje won in Duitsland het EK voetbal door de Sovjet-Unie in de finale te verslaan."],
 ["1991-12-26","Sovjet-Unie houdt op te bestaan",H,"","De communistische grootmacht viel uiteen in vijftien onafhankelijke landen."],
 ["1994-05-10","Nelson Mandela wordt president",H,"","Een voormalig politiek gevangene werd de eerste zwarte president van Zuid-Afrika."],
@@ -1026,7 +1083,7 @@ const DATA=[
 ["0732","Slag bij Poitiers",H,"","De Frankische leider Karel Martel wist een oprukkend Arabisch leger in Frankrijk tot staan te brengen."],
 ["0843","Verdrag van Verdun",H,"","De kleinzonen van Karel de Grote verdeelden het enorme Frankische Rijk in drie aparte stukken."],
 ["0962-02-02","Otto I tot keizer gekroond",H,"","De paus zette deze Duitse koning in Rome een keizerskroon op."],
-["1077","Tocht naar Canossa",H,"","De Duitse keizer Hendrik IV stond in de sneeuw om de paus om vergeving te vragen."],
+["1077","Tocht naar Canossa",H,"","De Duitse koning Hendrik IV stond in de sneeuw om de paus om vergeving te vragen."],
 ["1347","De pest bereikt Europa",H,"","De Zwarte Dood kwam per schip aan in Zuid-Europa en kostte miljoenen Europeanen het leven."],
 ["1415-10-25","Slag bij Azincourt",H,"","Engelse boogschutters brachten het Franse ridderleger een zware nederlaag toe."],
 ["1498-05-20","Vasco da Gama bereikt India",O,"","De Portugese ontdekkingsreiziger voltooide de eerste zeereis vanuit Europa rond zuidelijk Afrika naar India."],
@@ -1080,7 +1137,7 @@ const DATA=[
 ["1809-02-12","Geboorte van Charles Darwin",G,"Abraham Lincoln is op dezelfde dag geboren.","Op dezelfde dag als Abraham Lincoln werd de Britse bioloog van de evolutietheorie geboren."],
 ["1815-06-18","Slag bij Waterloo",H,"Het was Napoleons laatste veldslag.","In het huidige België leed de Franse keizer Napoleon zijn definitieve militaire nederlaag."],
 ["1853-03-30","Geboorte van Vincent van Gogh",G,"Hij werd geboren in Zundert.","In het Brabantse Zundert werd de beroemde schilder van onder andere De zonnebloemen geboren."],
-["1859-11-24","Darwins Origin of Species verschijnt",O,"De eerste oplage was snel vergeven aan de boekhandel.","Charles Darwin publiceerde zijn baanbrekende boek over evolutie door natuurlijke selectie."],
+["1859-11-24","Darwins Origin of Species verschijnt",O,"De eerste oplage was snel vergeven aan de boekhandel. Ook 22 november wordt als verschijningsdatum genoemd.","Charles Darwin publiceerde zijn baanbrekende boek over evolutie door natuurlijke selectie."],
 ["1865-04-15","Sterfte van Abraham Lincoln",S,"Hij was de avond ervoor in een theater neergeschoten.","De Amerikaanse president werd neergeschoten tijdens een toneelvoorstelling in een theater."],
 ["1867-11-07","Geboorte van Marie Curie",G,"Ze won Nobelprijzen in twee verschillende wetenschappen.","De Poolse onderzoekster van radioactiviteit werd geboren; ze won later twee Nobelprijzen."],
 ["1876-03-07","Bell krijgt patent op de telefoon",O,"Elisha Gray werkte aan een vergelijkbaar idee.","Alexander Graham Bell legde zijn uitvinding van de sprekende telefoon officieel vast."],
@@ -1100,7 +1157,7 @@ const DATA=[
 ["1957-10-04","Lancering van Spoetnik 1",O,"Het was de eerste kunstmaan.","De Sovjet-Unie bracht de eerste door mensen gemaakte satelliet in een baan om de aarde."],
 ["1961-04-12","Joeri Gagarin als eerste mens in de ruimte",H,"Zijn vlucht ging één keer rond de aarde.","De kosmonaut maakte als eerste mens een vlucht om de aarde."],
 ["1963-11-22","Sterfte van John F. Kennedy",S,"Hij werd in Dallas doodgeschoten.","De Amerikaanse president werd op 22 november in Dallas tijdens een rijtoer doodgeschoten."],
-["1967-12-03","Eerste harttransplantatie van mens op mens",O,"Christiaan Barnard voerde die uit in Kaapstad.","Chirurg Christiaan Barnard voerde in Kaapstad de eerste succesvolle transplantatie van een menselijk donorhart uit."],
+["1967-12-03","Eerste harttransplantatie van mens op mens",O,"Christiaan Barnard voerde die uit in Kaapstad.","Chirurg Christiaan Barnard voerde in Kaapstad de eerste transplantatie van een menselijk donorhart uit. De patiënt leefde nog 18 dagen."],
 ["1969-07-20","Eerste maanlanding",H,"Het landingsvoertuig heette Eagle.","Met de landing van de maanlander Eagle op 20 juli liepen er voor het eerst mensen op de maan."],
 ["1973-04-03","Eerste openbare gesprek met een mobiele telefoon",O,"Martin Cooper belde een concurrent.","Martin Cooper belde in New York op straat een concurrent met de allereerste draagbare telefoon."],
 ["1977-08-16","Sterfte van Elvis Presley",S,"Hij overleed in zijn huis Graceland.","De Amerikaanse King of Rock-'n-Roll overleed op 16 augustus in zijn huis Graceland."],
@@ -1120,7 +1177,7 @@ const DATA=[
 ];
 
 const INFO={"-0490":"Een veldslag waarin de Atheners een Perzisch invasieleger versloegen.","-0480":"Een gevecht tussen oorlogsschepen van Grieken en Perzen bij een eiland vlak bij Athene.","-0447":"Het Parthenon is de beroemde marmeren tempel op de Akropolis in Athene.","-0399":"Socrates was een filosoof uit Athene die mensen met vragen aan het denken zette.","-0356":"Alexander was een Macedonische koning die een enorm rijk veroverde.","-0323":"Na de dood van deze veroveraar viel zijn rijk uit elkaar onder zijn generaals.","-0221":"Een koning versloeg de andere Chinese staten en werd de eerste keizer.","-0218":"Een generaal uit Carthago viel Italië binnen via de bergen.","-0146":"Carthago was een machtige stad in Noord-Afrika en de grote rivaal van Rome.","-0073":"Tot slaaf gemaakte gladiatoren kwamen in opstand tegen Rome.","-0044-03-15":"Een machtige Romeinse leider werd door senatoren neergestoken.","-0027":"De senaat gaf Octavianus de titel Augustus; daarmee begon het keizerrijk.","0064":"Een brand die dagenlang woedde en grote delen van Rome verwoestte.","0079":"Een vulkaan bij Napels bedolf Romeinse steden onder as.","0122":"Een lange verdedigingsmuur dwars over Groot-Brittannië, op last van een Romeinse keizer.","0313":"Een afspraak dat alle godsdiensten, ook het christendom, vrij beleden mochten worden.","0410-08-24":"Een Germaans volk nam de stad Rome in en plunderde haar.","0476-09-04":"Het moment dat vaak wordt gezien als het einde van het West-Romeinse Rijk.","0754-06-05":"Bonifatius probeerde onder andere de Friezen tot het christendom te bekeren.","0793-06-08":"Noormannen overvielen een klooster op een Engels eilandje.","0800-12-25":"Karel de Grote, koning van de Franken, heerste over een groot deel van Europa.","1066-10-14":"De veldslag waarmee de Normandiërs Engeland veroverden.","1099-07-15":"Christelijke legers uit Europa namen de heilige stad in.","1215-06-15":"Een Engels document dat de macht van de koning beperkte.","1302-07-11":"Vlaamse voetsoldaten versloegen een Frans ridderleger bij Kortrijk.","1431-05-30":"Een Franse boerendochter die een leger aanvoerde en op de brandstapel eindigde.","1453-05-29":"De hoofdstad van het Byzantijnse Rijk, nu Istanbul, werd veroverd.","1452-04-15":"Italiaanse kunstenaar en uitvinder, bekend van de Mona Lisa.","1492-10-12":"Een zeereis vanuit Spanje kwam aan in Amerika.","1517-10-31":"Een monnik uitte in stellingen kritiek op de kerk.","1584-07-10":"De leider van de Nederlandse Opstand tegen Spanje werd neergeschoten.","1602-03-20":"Een Nederlands handelsbedrijf dat op Azië voer.","1642-01-08":"Italiaanse wetenschapper die met een telescoop manen van Jupiter ontdekte.","1687-07-05":"Een boek van Isaac Newton over beweging en zwaartekracht.","1756-01-27":"Oostenrijkse componist van onder andere Die Zauberflöte.","1776-07-04":"De Amerikaanse koloniën verklaarden zich los van Groot-Brittannië.","1789-07-14":"Parijzenaars bestormden een gevangenis; het begin van de Franse Revolutie.","1796-05-14":"Een arts gebruikte koepokken om iemand tegen pokken te beschermen.","1809-02-12":"Britse bioloog die de evolutietheorie door natuurlijke selectie uitwerkte.","1815-06-18":"De veldslag in het huidige België waarin Napoleon definitief verloor.","1853-03-30":"Nederlandse schilder, bekend van de Zonnebloemen.","1859-11-24":"Het boek waarin Darwin uitlegt hoe soorten veranderen.","1865-04-15":"De Amerikaanse president die de slavernij hielp afschaffen overleed.","1867-11-07":"Onderzoekster van radioactiviteit.","1876-03-07":"Alexander Graham Bell legde zijn telefoon officieel vast.","1879-03-14":"Natuurkundige van de relativiteitstheorie.","1895-12-28":"Voor het eerst betaalde publiek om bewegende beelden van de Lumières te zien.","1903-12-17":"Twee broers vlogen met een zelfgebouwd vliegtuig met motor.","1912-04-15":"Een groot passagiersschip botste op een ijsberg.","1918-11-11":"Het moment dat de gevechten van de Eerste Wereldoorlog stopten.","1928-09-28":"De ontdekking van het eerste veelgebruikte antibioticum.","1929-06-12":"Joods meisje dat bekend werd door haar dagboek uit de onderduik.","1945-05-05":"Gesprekken over de overgave van de Duitse troepen in Nederland.","1947-12-16":"Een transistor is een piepkleine schakelaar die in alle computerchips zit.","1948-05-14":"De oprichting van de staat Israël werd bekendgemaakt.","1953-02-01":"Een zware storm en hoog water braken de dijken in Zuidwest-Nederland.","1953-04-25":"Wetenschappers beschreven de vorm van DNA: een gedraaide ladder.","1955-02-24":"Ondernemer achter de Mac en de iPhone.","1957-10-04":"Spoetnik 1 was een bal met antennes van de Sovjet-Unie: de eerste satelliet om de aarde.","1961-04-12":"Een Russische kosmonaut maakte de eerste bemande ruimtevlucht.","1963-11-22":"Een Amerikaanse president werd vanuit een gebouw beschoten.","1967-12-03":"Een patiënt kreeg het hart van een overleden donor.","1969-07-20":"Voor het eerst liepen er mensen op de maan.","1973-04-03":"Iemand belde op straat met een draagbare telefoon.","1977-08-16":"Amerikaanse zanger, de King of Rock-'n-Roll.","1980-12-08":"Zanger en lid van The Beatles.","1986-04-26":"Een reactor van een kerncentrale in de huidige Oekraïne ontplofte.","1989-11-09":"De muur die Berlijn in oost en west verdeelde ging open.","1990-02-11":"De Zuid-Afrikaanse strijder tegen apartheid kwam uit de gevangenis.","1996-07-05":"Het eerste zoogdier dat uit een volwassen cel werd gekloond.","1997-08-31":"De Britse prinses, eerste vrouw van Charles, verongelukte.","2001-01-15":"Start van de online encyclopedie die iedereen kan bewerken.","2002-01-01":"Mensen konden voor het eerst met euro's contant betalen.","2007-01-09":"Apple toonde zijn eerste smartphone.","2009-06-25":"Amerikaanse zanger, de King of Pop.","2012-07-04":"Een deeltje dat helpt verklaren waarom andere deeltjes massa hebben.","2013-04-30":"Nederland kreeg een nieuwe koning.","2022-09-08":"De Britse koningin overleed."};
-Object.assign(INFO,{"-0430":"Een dodelijke epidemie trof de stad tijdens een oorlog.","-0404":"Het einde van een lange oorlog tussen twee Griekse steden.","-0338":"Macedonië versloeg Athene en Thebe.","-0334":"Het begin van zijn veldtocht tegen de Perzen.","-0264":"Rome en Carthago gingen om Sicilië vechten.","-0216":"Hannibal omsingelde en vernietigde een groot Romeins leger.","-0202":"De Romein Scipio versloeg Hannibal.","-0133":"Hij wilde land verdelen onder arme Romeinen.","-0049":"Met zijn leger een riviertje oversteken betekende burgeroorlog.","-0031":"Octavianus versloeg Antonius en Cleopatra.","0009":"Germanen vernietigden drie Romeinse legioenen in een bos.","0014":"De eerste Romeinse keizer overleed.","0043":"Keizer Claudius begon de verovering van Engeland.","0117":"Onder keizer Trajanus reikte het tot aan de Perzische Golf.","0212":"Keizer Caracalla breidde het burgerrecht uit.","0325":"Bisschoppen vergaderden over het christelijk geloof.","0378":"De Goten versloegen en doodden een Romeinse keizer.","0451":"Romeinen en bondgenoten stopten Attila de Hun.","0622":"Deze tocht is het begin van de islamitische jaartelling.","0732":"Karel Martel stopte een Arabisch leger.","0843":"Het rijk van de Franken werd in drieën verdeeld.","0962-02-02":"Het begin van wat later het Heilige Roomse Rijk heet.","1077":"Een keizer vroeg de paus in de sneeuw om vergeving.","1347":"De Zwarte Dood kostte miljoenen mensen het leven.","1415-10-25":"Engelse boogschutters versloegen een Frans leger.","1498-05-20":"De eerste zeereis uit Europa rond Afrika naar India.","1522-09-06":"Een schip van Magellaans expeditie keerde terug in Spanje.","1543":"Zijn boek stelt dat de aarde om de zon draait.","1648-05-15":"Spanje erkende de Nederlandse Republiek.","1666-09-02":"De brand begon in een bakkerij.","1962-10-05":"Het debuut van de beroemdste band uit Liverpool.","1969-08-15":"Enorm openluchtfestival, symbool van de hippietijd.","1975-10-31":"Een lang nummer met een opera-stuk erin.","1982-11-30":"Een van de best verkochte albums ooit.","1985-07-13":"Benefietconcerten in Londen en Philadelphia tegen hongersnood."});
+Object.assign(INFO,{"-0430":"Een dodelijke epidemie trof de stad tijdens een oorlog.","-0404":"Het einde van een lange oorlog tussen twee Griekse steden.","-0338":"Macedonië versloeg Athene en Thebe.","-0334":"Het begin van zijn veldtocht tegen de Perzen.","-0264":"Rome en Carthago gingen om Sicilië vechten.","-0216":"Hannibal omsingelde en vernietigde een groot Romeins leger.","-0202":"De Romein Scipio versloeg Hannibal.","-0133":"Hij wilde land verdelen onder arme Romeinen.","-0049":"Met zijn leger een riviertje oversteken betekende burgeroorlog.","-0031":"Octavianus versloeg Antonius en Cleopatra.","0009":"Germanen vernietigden drie Romeinse legioenen in een bos.","0014":"De eerste Romeinse keizer overleed.","0043":"Keizer Claudius begon de verovering van Engeland.","0117":"Onder keizer Trajanus reikte het tot aan de Perzische Golf.","0212":"Keizer Caracalla breidde het burgerrecht uit.","0325":"Bisschoppen vergaderden over het christelijk geloof.","0378":"De Goten versloegen en doodden een Romeinse keizer.","0451":"Romeinen en bondgenoten stopten Attila de Hun.","0622":"Deze tocht is het begin van de islamitische jaartelling.","0732":"Karel Martel stopte een Arabisch leger.","0843":"Het rijk van de Franken werd in drieën verdeeld.","0962-02-02":"Het begin van wat later het Heilige Roomse Rijk heet.","1077":"Een koning vroeg de paus in de sneeuw om vergeving.","1347":"De Zwarte Dood kostte miljoenen mensen het leven.","1415-10-25":"Engelse boogschutters versloegen een Frans leger.","1498-05-20":"De eerste zeereis uit Europa rond Afrika naar India.","1522-09-06":"Een schip van Magellaans expeditie keerde terug in Spanje.","1543":"Zijn boek stelt dat de aarde om de zon draait.","1648-05-15":"Spanje erkende de Nederlandse Republiek.","1666-09-02":"De brand begon in een bakkerij.","1962-10-05":"Het debuut van de beroemdste band uit Liverpool.","1969-08-15":"Enorm openluchtfestival, symbool van de hippietijd.","1975-10-31":"Een lang nummer met een opera-stuk erin.","1982-11-30":"Een van de best verkochte albums ooit.","1985-07-13":"Benefietconcerten in Londen en Philadelphia tegen hongersnood."});
 // kaartteksten in de gekozen taal; ontbreekt een vertaling, dan de Nederlandse
 const enCard=e=>lang==="en"?CARDS_EN[e[1]]:null;
 const title=e=>enCard(e)?.[0]||e[1];
@@ -1154,7 +1211,7 @@ DATA.push(
 ["1163","Start bouw van de Notre-Dame van Parijs",B,"","In het hart van Parijs legden bouwers de eerste stenen van een grote gotische kathedraal."],
 ["1204","Vierde Kruistocht plundert Constantinopel",H,"","Kruisvaarders op weg naar het Heilige Land namen in plaats daarvan een christelijke stad in."],
 ["1280","Eerste brillen in Noord-Italië",O,"Het jaar is bij benadering.","Italiaanse ambachtslieden slepen lenzen die je op je neus kon zetten om weer te kunnen lezen."],
-["1325","Stichting van Tenochtitlan",B,"","De Azteken bouwden hun hoofdstad op eilanden in een meer in het huidige Mexico."],
+["1325","Stichting van Tenochtitlan",B,"Ook 1345 wordt als stichtingsjaar genoemd.","De Azteken bouwden hun hoofdstad op eilanden in een meer in het huidige Mexico."],
 ["1346","Engelse kanonnen bij de Slag bij Crécy",O,"","Engelse troepen zetten in Frankrijk primitieve metalen buskruidwapens in."],
 ["1368","Val van de Yuan-dynastie in China",H,"","Chinese opstandelingen verdreven de Mongoolse heersers en stichtten de Ming-dynastie."],
 ["1420","Verboden Stad in Peking grotendeels gereed",B,"","De Chinese keizer kreeg in zijn hoofdstad een reusachtig ommuurd paleizencomplex."],
@@ -1212,7 +1269,7 @@ DATA.push(
 ["1955","Geboorte van Bill Gates",G,"","De latere medeoprichter van softwarebedrijf Microsoft werd geboren in Seattle."],
 ["1959","Operahuis van Sydney: start bouw",B,"","In de haven begonnen de werkzaamheden aan een gebouw met daken in de vorm van zeilen."],
 ["1960","Laser voor het eerst werkend gedemonstreerd",O,"","Een Amerikaanse natuurkundige bundelde licht tot één dunne, felle straal."],
-["1962","Eerste communicatiesatelliet (Telstar 1) gelanceerd",O,"","Deze satelliet stuurde live televisiebeelden over de Atlantische Oceaan."],
+["1962","Telstar 1 gelanceerd",O,"","Deze satelliet verzorgde de eerste tv-uitzending via een satelliet over de Atlantische Oceaan."],
 ["1969","Eerste ARPANET-bericht verzonden",O,"","Twee universiteitscomputers in de VS wisselden een eerste bericht uit via een nieuw netwerk."],
 ["1971","Eerste microprocessor (Intel 4004) uitgebracht",O,"","Ingenieurs brachten de rekeneenheid van een computer onder op één klein chipje."],
 ["1972","München: gijzeling op de Olympische Spelen",H,"","Terroristen gijzelden Israëlische sporters in het olympisch dorp."],
@@ -1233,7 +1290,7 @@ DATA.push(
 ["2020","Snelle ontwikkeling van mRNA-vaccins",O,"","Farmaceuten gebruikten boodschapper-RNA voor vaccins tegen het coronavirus."],
 ["2024","Heropening van de Notre-Dame van Parijs",B,"","Na een grote restauratie ging de herbouwde kathedraal weer open voor publiek."]);
 // oude namen van kaartjes -> nieuwe namen, zodat het album behouden blijft
-const RENAMED={"Thomas Newcomen bouwt de eerste werkende stoommachine": "Thomas Newcomen bouwt de eerste praktische stoommachine", "Zonsverduistering die Thales zou hebben voorspeld": "Zonsverduistering voorspeld door Thales", "Cyrus verslaat koning Croesus": "Cyrus de Grote verslaat koning Croesus", "Cyrus verovert Babylon": "Cyrus de Grote verovert Babylon", "Caligula wordt keizer": "Caligula wordt Romeins keizer", "Honderdjarige Oorlog begint": "Begin van de Honderdjarige Oorlog", "Sterfte van Copernicus": "Sterfte van Nicolaas Copernicus", "Doop van Shakespeare": "Doop van William Shakespeare", "Geboorte van Rembrandt": "Geboorte van Rembrandt van Rijn", "Geboorte van Napoleon": "Geboorte van Napoleon Bonaparte", "Doop van Beethoven": "Doop van Ludwig van Beethoven", "Sterfte van Napoleon": "Sterfte van Napoleon Bonaparte", "Mandela wordt president": "Nelson Mandela wordt president", "Alexander trekt Azië binnen": "Alexander de Grote trekt Azië binnen", "Eerste Punische Oorlog begint": "Begin van de Eerste Punische Oorlog", "Caesar steekt de Rubicon over": "Julius Caesar steekt de Rubicon over", "Otto I wordt tot keizer gekroond": "Otto I tot keizer gekroond", "Bouw van het Parthenon begint": "Start bouw van het Parthenon", "China wordt verenigd onder Qin Shi Huangdi": "China verenigd onder Qin Shi Huangdi", "Bouw van de Muur van Hadrianus begint": "Start bouw van de Muur van Hadrianus", "Karel de Grote wordt tot keizer gekroond": "Karel de Grote tot keizer gekroond", "Geboorte van Mozart": "Geboorte van Wolfgang Amadeus Mozart", "Eerste betaalde filmvoorstelling van de Lumières": "Eerste betaalde filmvoorstelling van de gebroeders Lumière", "Gagarin vliegt als eerste mens in de ruimte": "Joeri Gagarin als eerste mens in de ruimte"};
+const RENAMED={"Eerste communicatiesatelliet (Telstar 1) gelanceerd": "Telstar 1 gelanceerd", "Thomas Newcomen bouwt de eerste werkende stoommachine": "Thomas Newcomen bouwt de eerste praktische stoommachine", "Zonsverduistering die Thales zou hebben voorspeld": "Zonsverduistering voorspeld door Thales", "Cyrus verslaat koning Croesus": "Cyrus de Grote verslaat koning Croesus", "Cyrus verovert Babylon": "Cyrus de Grote verovert Babylon", "Caligula wordt keizer": "Caligula wordt Romeins keizer", "Honderdjarige Oorlog begint": "Begin van de Honderdjarige Oorlog", "Sterfte van Copernicus": "Sterfte van Nicolaas Copernicus", "Doop van Shakespeare": "Doop van William Shakespeare", "Geboorte van Rembrandt": "Geboorte van Rembrandt van Rijn", "Geboorte van Napoleon": "Geboorte van Napoleon Bonaparte", "Doop van Beethoven": "Doop van Ludwig van Beethoven", "Sterfte van Napoleon": "Sterfte van Napoleon Bonaparte", "Mandela wordt president": "Nelson Mandela wordt president", "Alexander trekt Azië binnen": "Alexander de Grote trekt Azië binnen", "Eerste Punische Oorlog begint": "Begin van de Eerste Punische Oorlog", "Caesar steekt de Rubicon over": "Julius Caesar steekt de Rubicon over", "Otto I wordt tot keizer gekroond": "Otto I tot keizer gekroond", "Bouw van het Parthenon begint": "Start bouw van het Parthenon", "China wordt verenigd onder Qin Shi Huangdi": "China verenigd onder Qin Shi Huangdi", "Bouw van de Muur van Hadrianus begint": "Start bouw van de Muur van Hadrianus", "Karel de Grote wordt tot keizer gekroond": "Karel de Grote tot keizer gekroond", "Geboorte van Mozart": "Geboorte van Wolfgang Amadeus Mozart", "Eerste betaalde filmvoorstelling van de Lumières": "Eerste betaalde filmvoorstelling van de gebroeders Lumière", "Gagarin vliegt als eerste mens in de ruimte": "Joeri Gagarin als eerste mens in de ruimte"};
 const parts=s=>s.match(/^(-?\d+)(?:-(\d\d)-(\d\d))?$/).slice(1).map(v=>Number(v||0));
 const key=e=>{const[y,m,d]=parts(e[0]);return y*10000+m*100+d};
 const show=e=>{const[y,m,d]=parts(e[0]);return (d?`${d} ${tx("months")[m-1]} `:"")+(y<0?-y+" "+tx("bc"):y)};
@@ -1263,6 +1320,7 @@ const nums=v=>isObj(v)?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,num(
 function clean(k,v,d){
   if(v===null||v===undefined)return d;
   if(k==="tijdlijn_album")return list(v);
+  if(k==="tijdlijn_rang")return isObj(v)&&Number.isFinite(v.p)?{p:num(v.p),lv:Math.min(5,num(v.lv)),keep:list(v.keep),dag:nums(v.dag)}:d;
   if(k==="tijdlijn_day")return isObj(v)?{d:String(v.d),r:num(v.r)}:d;
   if(k==="tijdlijn_geluid")return isObj(v)?{on:v.on!==false,vol:Math.min(100,num(v.vol??60))}:d;
   if(k==="tijdlijn_stats"){
@@ -1284,7 +1342,7 @@ let lang=get("tijdlijn_taal","nl")==="en"?"en":"nl";
 function tx(k,...a){const v=TEKST[lang][k]??TEKST.nl[k];return typeof v==="function"?v(...a):v}
 let view=()=>home(); // tekent het huidige scherm opnieuw (bij taalwissel), zonder iets te resetten
 const album=new Set(get("tijdlijn_album",[]).map(t=>RENAMED[t]||t));
-const collect=a=>{sync();a.forEach(c=>album.add(c[1]));put("tijdlijn_album",[...album]);unlock()};
+const collect=a=>{sync();const nieuw=a.filter(c=>!album.has(c[1])&&DATA.includes(c)).length;a.forEach(c=>album.add(c[1]));put("tijdlijn_album",[...album]);earn("kaart",nieuw*PT.kaart);unlock()};
 let factI=null;
 const paintFact=()=>{$("#fact").textContent=factI===null?"":tx("factPre")+tx("facts")[factI]};
 const fact=()=>{factI=Math.random()*tx("facts").length|0;paintFact()};
@@ -1297,7 +1355,7 @@ function popup(t,yes,yesText,noText){
   const [a,b]=d.querySelectorAll("button");a.onclick=()=>{d.close();yes?.()};if(b)b.onclick=()=>d.close();
   d.showModal();
 }
-function start(){document.body.className="";if(daily&&dailyDone()){home();popup(tx("dailyToday"));return}theme(daily?"daily":endless?"endless":mode);day=today();rnd=daily?seeded(day):Math.random;noFact();const st=daily?dayState():null;load();deck=shuffle(DATA.filter(e=>endless||year(e)>=MODES[mode][1]&&year(e)<=MODES[mode][2]));round=0;played=[];hint=true;deal();
+function start(){document.body.className="";if(daily&&dailyDone()){home();popup(tx("dailyToday"));return}theme(daily?"daily":endless?"endless":mode);day=today();rnd=daily?seeded(day):Math.random;noFact();const st=daily?dayState():null;newPot(st?.pot);load();deck=shuffle(DATA.filter(e=>endless||year(e)>=MODES[mode][1]&&year(e)<=MODES[mode][2]));round=0;played=[];hint=true;deal();
   if(!st)return;
   while(round<st.round){round++;deal()}
   hint=st.hint!==false;
@@ -1306,7 +1364,7 @@ function start(){document.body.className="";if(daily&&dailyDone()){home();popup(
   status();render();
 }
 function dayState(){const v=get("tijdlijn_daystate",{});return v&&v.d===today()?{...v,round:Math.min(4,num(v.round)),cards:list(v.cards)}:null}
-function setDay(o){const old=get("tijdlijn_daystate",{});if((old&&old.d||"")<=day)put("tijdlijn_daystate",{d:day,round,hint,...o})}
+function setDay(o){const old=get("tijdlijn_daystate",{});if((old&&old.d||"")<=day)put("tijdlijn_daystate",{d:day,round,hint,pot,...o})}
 function deal(){
   cards=[];locked=null;
   for(const gap of [endless?Math.ceil(150/(round+1)**2):MODES[mode][3][round],1]){
@@ -1380,7 +1438,9 @@ function check(){
   if(!endless)hold();
   const goed=[...cards].sort(byDate),wrong=cards.filter((c,i)=>c!==goed[i]);
   collect(cards.filter(c=>!wrong.includes(c)));
+  if(endless)earn("goed",(cards.length-wrong.length)*PT.goed);
   if(!wrong.length){
+    payRound();
     play("goed");
     if(daily){saveDaily(round+1);setDay(round===4?{done:true}:{round:round+1})}
     if(endless){up("endless",size());unlock()}else up(gameId(),round+1);
@@ -1406,7 +1466,7 @@ function paintNotes(){
 }
 function showOver(wrong){
   view=()=>{status();showOver(wrong)};
-  $("#game").innerHTML=`<h2 class="bad">${tx("gameOver")}</h2><p>${tx("yourOrder")}</p><ol id="list">${cards.map(c=>`<li class="card ${wrong.includes(c)?"wrong":"right"}"><b>${label(c)} · ${title(c)}</b></li>`).join("")}</ol><button class="main" id="next">${tx("showRight")}</button> <button id="home">${tx("home")}</button>`;
+  $("#game").innerHTML=`<h2 class="bad">${tx("gameOver")}</h2>${potHtml()}<p>${tx("yourOrder")}</p><ol id="list">${cards.map(c=>`<li class="card ${wrong.includes(c)?"wrong":"right"}"><b>${label(c)} · ${title(c)}</b></li>`).join("")}</ol><button class="main" id="next">${tx("showRight")}</button> <button id="home">${tx("home")}</button>`;
   paintNotes();
   $("#home").onclick=home;
   $("#next").onclick=()=>timeline(wrong);
@@ -1424,7 +1484,7 @@ function timeline(wrong){fact();showTimeline(wrong);scrollTo(0,0)}
 function showTimeline(wrong){
   view=()=>{status();showTimeline(wrong)};
   const won=!wrong.length,score=endless?tx("longestGood",won?size():round?size()-1:0):tx("modeScore",modeName(mode),won?5:round,hint);
-  $("#game").innerHTML=`<h2 class="${won?"good":"bad"}">${won?tx("won"):tx("rightLine")}</h2><p>${score}<br>${tx("oldToNew")}</p>${line(played,wrong)}${daily&&dailyDone(day)?"":`<button class="main" id="next">${tx("again")}</button> `}<button class="main" id="home">${tx("home")}</button>`;
+  $("#game").innerHTML=`<h2 class="${won?"good":"bad"}">${won?tx("won"):tx("rightLine")}</h2>${potHtml()}<p>${score}<br>${tx("oldToNew")}</p>${line(played,wrong)}${daily&&dailyDone(day)?"":`<button class="main" id="next">${tx("again")}</button> `}<button class="main" id="home">${tx("home")}</button>`;
   if($("#next"))$("#next").onclick=start;
   if(daily){const n=won?5:round;$("#home").insertAdjacentHTML("beforebegin",`<button class="main" id="share">${tx("shareRes")}</button> `);$("#share").onclick=()=>shareDaily(n)}$("#home").onclick=home;
 }
@@ -1544,10 +1604,11 @@ const jaarMis=()=>{sync();stats.jaar=(stats.jaar||0)+1;unlock()};
 const queue=[];let busy=false;
 function toast(){
   if(busy||!queue.length)return;busy=true;
-  const a=queue.shift(),t=$("#toast");
-  play("achievement",.45);t.className=a[3];t.innerHTML=`<small>${tx("achToast")} · ${tx("rarity")[a[3]]}</small><b>🏆 ${achName(a)}</b>`;
+  const a=queue.shift(),t=$("#toast"),nieuweRang="rang" in a;
+  play("achievement",.45);t.className=nieuweRang?"rang":a[3];
+  t.innerHTML=nieuweRang?`${sprite(RANKFIG[a.rang])}<div><small>${tx("newRank")}</small><b>${tx("ranks")[a.rang]}</b>${gainText(a.van,a.rang)}</div>`:`<small>${tx("achToast")} · ${tx("rarity")[a[3]]}</small><b>🏆 ${achName(a)}</b>`;
   try{t.showPopover()}catch(e){}
-  setTimeout(()=>{try{t.hidePopover()}catch(e){}busy=false;toast()},4000);
+  setTimeout(()=>{try{t.hidePopover()}catch(e){}busy=false;toast()},nieuweRang?7000:4000);
 }
 function unlock(){
   ACH.forEach(a=>{if(!stats.got[a[0]]&&a[4]()>=a[5]){stats.got[a[0]]=today();queue.push(a)}});
@@ -1560,7 +1621,9 @@ function finish(id,won){
   if(id==="daily"&&!stats.days.includes(day))stats.days.push(day);
   if(won&&!["endless","build","kerst"].includes(id)&&hint)stats.own=true;
   if(won&&id==="kerst"&&/-12-2[56]$/.test(today()))stats.xmas=true;
-  unlock();
+  // een Daily-ronde die al betaald was (ander tabblad), geeft ook geen winstpunten meer
+  if(won&&betaald){earn("winst",PT.winst);if(id==="daily")earn("daily",PT.daily)}
+  unlock();rankCheck();
 }
 const gameId=()=>daily?"daily":endless?"endless":mode;
 function showRecords(){
@@ -1726,12 +1789,13 @@ function scene(t=""){
   showMotion();
 }
 const theme=t=>scene(t);
-// uiterlijk: [sleutel, naam, benodigde rang]
+// uiterlijk: [sleutel, naam, benodigde rang (nummer) of achievement]
 const BGS=[["","Tijdmachine",0],["oud","Tempel",1],["midden","Kasteel",2],["nieuw","Skyline",3],["mix","Wormgat",4],["endless","Sterrenweg",5]];
-const FIGS=[["holbewoner","Holbewoner",0],["dino","Dino",0],["romein","Romein",1],["farao","Farao",1],["ridder","Ridder",2],["viking","Viking",3],["piraat","Piraat",4],["astronaut","Astronaut",5],["zakenman","Zakenman",5],["samoerai","Samoerai",2],["uitvinder","Uitvinder",4],["robot","Robot",5],["mammoet","Mammoet","album25"],["mozart","Mozart","album50"],["duiker","Duiker","adem12"],["kerstman","Kerstman","kerst"],["nar","Nar","dreef5"],["tijd","Grootvader Tijd","album100"]];
-const vrij=x=>typeof x[2]==="number"?x[2]<=level():!!stats.got[x[2]];
-const slot=need=>{if(typeof need==="number")return `${tx("ranks")[need]}, ${RANKS[need][0]} ${tx("points")}`;const a=ACH.find(x=>x[0]===need);return a[6]?tx("secret"):achName(a)};
-const level=()=>RANKS.filter(x=>points()>=x[0]).length-1;
+const FIGS=[["holbewoner","Holbewoner",0],["dino","Dino",0],["romein","Romein",1],["farao","Farao",1],["viking","Viking",2],["ridder","Ridder",3],["samoerai","Samoerai",3],["piraat","Piraat",4],["uitvinder","Uitvinder",4],["astronaut","Astronaut",5],["zakenman","Zakenman",5],["robot","Robot",5],["mammoet","Mammoet","album25"],["mozart","Mozart","album50"],["tijd","Grootvader Tijd","album100"],["nar","Nar","dreef5"],["duiker","Duiker","adem12"],["kerstman","Kerstman","kerst"]];
+const vrij=x=>typeof x[2]==="number"?x[2]<=level()||rang().keep.includes(x[0]):!!stats.got[x[2]];
+const slot=need=>typeof need==="number"?`${RANKS[need][0]} ${tx("points")}`:ACH.find(x=>x[0]===need)[6]?tx("secret"):tx("lockNeed")[need];
+const levelOf=p=>RANKS.filter(x=>p>=x[0]).length-1;
+const level=()=>levelOf(points());
 function look(){
   const v=get("tijdlijn_uiterlijk",{})||{},has=(a,k)=>a.some(x=>x[0]===k&&vrij(x));
   const bg=has(BGS,v.bg)?v.bg:"",figs=list(v.figs||[v.fig]).filter(k=>has(FIGS,k));
@@ -1741,7 +1805,9 @@ function showLooks(){
   view=showLooks;sync();document.body.className="";noFact();
   const l=level(),cur=look();
   const btn=(type,x,pic="")=>{const[k,n,need]=x,dicht=!vrij(x),aan=type==="bg"?cur.bg===k:k?cur.figs.includes(k):!cur.figs.length,z=type==="fig"&&ZELD[k];return `<button data-t="${type}" data-k="${k}" class="${z||""}" aria-pressed="${aan}" ${dicht?"disabled":""}>${pic}<span>${aan?"✓ ":""}${type==="bg"?tx("bgs")[k]:k?tx("figs")[k]:tx("everyone")}</span>${z?`<small class="zeld">${tx("rarity")[z]}</small>`:""}${dicht?`<small>🔒 ${slot(need)}</small>`:""}</button>`};
-  $("#game").innerHTML=`<button id="back">${tx("back")}</button><h2>${tx("bgTitle")}</h2><p>${tx("yourRank")}: <b>${tx("ranks")[l]}</b>, ${points()} ${tx("points")}</p><div class="looks">${BGS.map(x=>btn("bg",x)).join("")}</div><h2>${tx("whoTitle")}</h2><p>${tx("whoText")}</p><div class="looks">${btn("fig",["","Iedereen",0])}${FIGS.map(x=>btn("fig",x,sprite(x[0]))).join("")}</div>`;
+  const fig=x=>btn("fig",x,sprite(x[0])),groep=(kop,l)=>`<h3>${kop}</h3><div class="looks">${l.map(fig).join("")}</div>`;
+  const groepen=tx("ranks").map((n,i)=>groep(n,FIGS.filter(x=>x[2]===i))).join("")+groep(tx("album"),FIGS.filter(x=>/^album/.test(x[2])))+groep(tx("feats"),FIGS.filter(x=>typeof x[2]==="string"&&!/^album/.test(x[2])));
+  $("#game").innerHTML=`<button id="back">${tx("back")}</button><h2>${tx("bgTitle")}</h2><p>${tx("yourRank")}: <b>${tx("ranks")[l]}</b>, ${points()} ${tx("points")}</p><div class="looks">${BGS.map(x=>btn("bg",x)).join("")}</div><h2>${tx("whoTitle")}</h2><p>${tx("whoText")}</p><div class="looks">${btn("fig",["","Iedereen",0])}</div>${groepen}`;
   $("#back").onclick=()=>home();
   document.querySelectorAll(".looks button").forEach(b=>b.onclick=()=>{
     const v=look(),k=b.dataset.k;
@@ -1752,7 +1818,7 @@ function showLooks(){
 }
 function build(){
   document.body.className=xmas?"kerst":"";theme(xmas?"kerst":"build");
-  noFact();$("#status").innerHTML="";
+  noFact();$("#status").innerHTML="";newPot();
   const rkey="tijdlijn_best_"+(xmas?"kerst":"build"),pool=shuffle([...(xmas?XMAS:DATA)]),line=[pool.pop()],first=line[0];let lives=3,score=0,last=null,next,over=false,rec=0,left=0;const missed=new Set();
   // draw: werkt de stand bij (één keer per zet); paint: tekent alleen
   const draw=()=>{
@@ -1763,7 +1829,7 @@ function build(){
     left=over?pool.length+(next?1:0):pool.length+1;
     paint();
     if(over&&xmas){
-      $("#game").insertAdjacentHTML("beforeend",`<dialog id="end"><h2>${lives?tx("won"):tx("gameOver")}</h2><p>${tx("yourScore",score)}</p><button class="main" id="replay">${tx("playAgain")}</button> <button id="close">${tx("viewLine")}</button></dialog>`);
+      $("#game").insertAdjacentHTML("beforeend",`<dialog id="end"><h2>${lives?tx("won"):tx("gameOver")}</h2><p>${tx("yourScore",score)}</p>${potHtml()}<button class="main" id="replay">${tx("playAgain")}</button> <button id="close">${tx("viewLine")}</button></dialog>`);
       $("#end").showModal();$("#replay").onclick=build;$("#close").onclick=()=>$("#end").close();
     }
   };
@@ -1772,14 +1838,14 @@ function build(){
     const phone=matchMedia("(max-width:700px)").matches;
     const slot=i=>over?"":`<li><button data-i="${i}">${tx("here")}</button></li>`;
     const msg=last?`<b class="${last.ok?"good":"bad"}">${title(last.c)}: ${label(last.c)}</b>`:"";
-    $("#game").innerHTML=`${badge(tx("recordN",rec))}<p>${"❤️".repeat(lives)} ${tx("placed")}: ${score}${xmas?` · ${tx("inStack")}: ${left}`:""}</p><div class="${over?"":"vast"}"><p role="status">${msg}</p>${over?`<h2>${tx("done",score)}</h2><button class="main" id="again">${tx("again")}</button></div>`:`<div class="next card"><strong>????</strong><b>${title(next)}</b><details><summary>${tx("more")}</summary>${info(next)}</details></div></div><p>${tx("whereGoes",phone)}</p>`}<ol class="slots">${slot(0)}${line.map((c,i)=>`<li class="placed ${missed.has(c)?"wrong":c===last?.c?"right":""}"><b>${label(c)}</b> ${title(c)}</li>${slot(i+1)}`).join("")}</ol><button id="home">${tx("home")}</button>`;
+    $("#game").innerHTML=`${badge(tx("recordN",rec))}<p>${"❤️".repeat(lives)} ${tx("placed")}: ${score}${xmas?` · ${tx("inStack")}: ${left}`:""}</p><div class="${over?"":"vast"}"><p role="status">${msg}</p>${over?`<h2>${tx("done",score)}</h2>${potHtml()}<button class="main" id="again">${tx("again")}</button></div>`:`<div class="next card"><strong>????</strong><b>${title(next)}</b><details><summary>${tx("more")}</summary>${info(next)}</details></div></div><p>${tx("whereGoes",phone)}</p>`}<ol class="slots">${slot(0)}${line.map((c,i)=>`<li class="placed ${missed.has(c)?"wrong":c===last?.c?"right":""}"><b>${label(c)}</b> ${title(c)}</li>${slot(i+1)}`).join("")}</ol><button id="home">${tx("home")}</button>`;
     $("#home").onclick=leave;
     if(over)$("#again").onclick=build;
     document.querySelectorAll(".slots button").forEach(b=>b.onclick=()=>{
       const i=+b.dataset.i,at=line.filter(c=>byDate(c,next)<0).length,ok=i===at;
       hold();collect([first]);line.splice(at,0,next);last={c:next,ok};if(!ok)missed.add(next);
       if(!ok&&line.filter(c=>c!==next).some((c,k)=>year(c)-year(next)===(k<i?1:-1)))jaarMis();
-      play(ok?"goed":"fout");if(ok){score++;collect([next]);if(!xmas&&lives===3&&score>=25){stats.flaw=true;unlock()}}else lives--;
+      play(ok?"goed":"fout");if(ok){score++;earn("goed",PT.goed);collect([next]);if(!xmas&&lives===3&&score>=25){stats.flaw=true;unlock()}}else lives--;
       const y=scrollY;draw();scrollTo(0,y);
     });
   };
@@ -1881,12 +1947,62 @@ check=()=>{
   if(moving)items.forEach((li,i)=>li.animate([{opacity:0,transform:"rotateX(90deg)"},{opacity:1,transform:"none"}],{duration:350,delay:i*180,fill:"backwards"}));
   if(!off.length&&before<5)items.slice(0,8).forEach((li,i)=>{SOUNDS["t"+i]=[[Math.round(523*2**(i/6)),0,.12,"square"]];play("t"+i,.4+i*.18)});
 };
-// rang: punten uit je album en voltooide potjes, dus ook je eerdere voortgang telt
 // achievementmelding wacht zolang het Settings-menu open is
 const baseToast=toast;
 toast=()=>{if(queue.length&&$("#prefs").open){setTimeout(toast,500);return}baseToast()};
+// ---- rangen en punten ----
 const RANKS=[[0],[300],[800],[1500],[2500],[4000]]; // namen: TEKST.ranks
-const points=()=>DATA.filter(c=>album.has(c[1])).length*10+Object.values(stats.done||{}).reduce((a,b)=>a+b,0)*50;
+const RANKFIG=["holbewoner","romein","viking","ridder","piraat","astronaut"];
+// punten per nieuw kaartje, ronde, winst, Daily-winst en goed kaartje (Endless en Bouwen)
+const PT={kaart:10,ronde:10,winst:50,daily:25,goed:5};
+// tijdlijn_rang: p = punten, lv = laatst gemelde rang, keep = poppetjes die door de rangwissel vrij blijven, dag = betaalde Daily-rondes per dag
+const rang=()=>get("tijdlijn_rang",null)||{p:0,lv:0,keep:[],dag:{}};
+const points=()=>rang().p;
+// eenmalig omrekenen: het oude puntentotaal (album en gewonnen potjes) is het startpunt
+if(!get("tijdlijn_rang",null)){
+  const p=DATA.filter(c=>album.has(c[1])).length*10+Object.values(stats.done||{}).reduce((a,b)=>a+b,0)*50;
+  // Ridder en Samoerai zaten eerst bij 800 punten
+  put("tijdlijn_rang",{p,lv:levelOf(p),keep:p>=800?["ridder","samoerai"]:[],dag:{}});
+}
+// pot: wat dit potje heeft opgeleverd; betaald: of de laatste ronde punten gaf
+let pot={},betaald=true;
+function newPot(v){const oud=nums(v);pot=Object.fromEntries(Object.keys(PT).map(k=>[k,oud[k]||0]));betaald=true}
+function earn(k,n){if(!n)return;const r=rang();r.p+=n;put("tijdlijn_rang",r);pot[k]+=n}
+function payRound(){
+  if(daily){
+    const r=rang();betaald=(r.dag[day]||0)<=round;
+    if(!betaald)return;
+    r.dag[day]=round+1;put("tijdlijn_rang",r);
+  }
+  earn("ronde",PT.ronde);
+}
+// melding klaarzetten in dezelfde rij als de achievements, zodat ze nooit door elkaar lopen
+function rankCheck(){
+  const r=rang(),l=levelOf(r.p);
+  if(l<=r.lv)return;
+  queue.unshift({rang:l,van:r.lv});r.lv=l;put("tijdlijn_rang",r);setTimeout(toast,50);
+}
+const bgNames=i=>BGS.filter(x=>x[2]===i).map(x=>tx("bgs")[x[0]]);
+const figsAt=i=>FIGS.filter(x=>x[2]===i);
+// wat er nieuw vrijkomt tussen twee rangen
+function gainText(van,tot){
+  const keep=rang().keep,l=[];
+  for(let i=van+1;i<=tot;i++)l.push(...bgNames(i).map(n=>`${n} (${tx("bgOne")})`),...figsAt(i).filter(x=>!keep.includes(x[0])).map(x=>tx("figs")[x[0]]));
+  return `<span>${tx("unlocked")}: ${l.join(", ")}</span>`;
+}
+function potHtml(){
+  const som=Object.values(pot).reduce((a,b)=>a+b,0),p=points(),van=levelOf(p-som),nu=levelOf(p);
+  const delen=Object.keys(PT).filter(k=>pot[k]).map(k=>`<li>${tx("potParts")[k](pot[k]/PT[k])} <b>+${pot[k]}</b></li>`).join("");
+  return `<div class="pot"><strong>+${som} ${tx("points")}</strong>${delen?`<ul>${delen}</ul>`:""}${nu>van?`<p><b>${tx("newRank")}: ${tx("ranks")[nu]}</b>${gainText(van,nu)}</p>`:""}</div>`;
+}
+function showRanks(){
+  view=showRanks;sync();document.body.className="";noFact();
+  const p=points(),nu=levelOf(p),keep=rang().keep;
+  $("#game").innerHTML=`<button id="back">${tx("backHome")}</button><h2>${tx("ranksTitle")}</h2><p>${tx("youHave",p)}</p><ol class="ranks">${RANKS.map(([n],i)=>{
+    const figs=figsAt(i).map(x=>tx("figs")[x[0]]+(i>nu&&keep.includes(x[0])?` (${tx("kept")})`:""));
+    return `<li class="${i<nu?"gehaald":i===nu?"huidig":"dicht"}"${i===nu?' aria-current="step"':""}>${sprite(RANKFIG[i])}<div><b class="naam">${tx("ranks")[i]}</b><span>${n} ${tx("points")}</span><span class="stand">${i<nu?tx("achieved"):i===nu?tx("rankNow"):`🔒 ${tx("toGo",n-p)}`}</span><span>${tx("bgLabel")}: <b>${bgNames(i).join(", ")}</b></span><span>${tx("figLabel",figs.length)}: <b>${figs.join(", ")}</b></span></div></li>`}).join("")}</ol><div class="uitleg"><h2>${tx("earnTitle")}</h2><ul>${tx("earnList",PT).map(x=>`<li>${x}</li>`).join("")}</ul><p>${tx("earnNote")}</p></div>`;
+  $("#back").onclick=()=>home();
+}
 function dailyStreak(){
   const done=new Set(stats.full),d=new Date();let n=0;
   const key=()=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -1901,8 +2017,10 @@ const baseHome=home;
 home=()=>{
   view=()=>home();
   baseHome();
-  const p=points(),i=RANKS.filter(r=>p>=r[0]).length-1,next=RANKS[i+1],n=dailyStreak();
-  $("#menu").insertAdjacentHTML("afterend",`<div class="rank">${tx("rank")}: <b>${tx("ranks")[i]}</b> · ${p} ${tx("points")}${next?`<progress max="${next[0]-RANKS[i][0]}" value="${p-RANKS[i][0]}" aria-label="${tx("progressTo",tx("ranks")[i+1])}"></progress><small>${tx("toNext",next[0]-p,tx("ranks")[i+1])}</small>`:""}</div>`);
+  const p=points(),i=levelOf(p),next=RANKS[i+1],n=dailyStreak();
+  $("#menu").insertAdjacentHTML("afterend",`<button id="rank">${sprite(RANKFIG[i])}<span class="wie"><b>${tx("ranks")[i]}</b><span>${p} ${tx("points")}</span></span><span class="balk" aria-hidden="true"><i style="width:${next?Math.floor(100*(p-RANKS[i][0])/(next[0]-RANKS[i][0])):100}%"></i></span><span>${next?tx("toNext",next[0]-p,tx("ranks")[i+1]):tx("topRank")}</span><span class="meer">${tx("allRanks")} ▸</span></button>`);
+  $("#rank").onclick=()=>{showRanks();scrollTo(0,0)};
+  rankCheck();
   if(n)$("#daily").insertAdjacentHTML("beforeend",` <span class="flame">🔥 ${n}</span>`);
 };
 // tijdsprong bij Speel, veerkracht na het slepen
