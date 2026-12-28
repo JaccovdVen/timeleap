@@ -387,7 +387,7 @@ html:has(#prefs[open]) #toast{visibility:hidden}
 <div id="settings"><button id="gear" aria-haspopup="dialog"></button></div>
 <dialog id="prefs" aria-labelledby="ptitle"><div class="pbody">
 <div class="phead"><h2 id="ptitle" data-i="settings"></h2><button type="button" id="pclose"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/></svg></button></div>
-<h3 data-i="secSound"></h3><button type="button" class="sw" role="switch" aria-checked="false" id="mute"><span class="swl"></span><span class="swt" aria-hidden="true"><i></i></span></button><label for="vol"><span data-i="volume"></span>: <strong id="pct"></strong></label><input type="range" id="vol" min="0" max="100" step="1"><button type="button" class="sw" role="switch" aria-checked="false" id="buzz"><span class="swl"></span><span class="swt" aria-hidden="true"><i></i></span></button>
+<h3 data-i="secSound"></h3><button type="button" class="sw" role="switch" aria-checked="false" id="mute"><span class="swl"></span><span class="swt" aria-hidden="true"><i></i></span></button><label for="vol"><span data-i="volume"></span>: <strong id="pct"></strong></label><input type="range" id="vol" min="0" max="100" step="1">
 <h3 data-i="secView"></h3><button type="button" class="sw" role="switch" aria-checked="false" id="anim"><span class="swl"></span><span class="swt" aria-hidden="true"><i></i></span></button><button type="button" class="sw" role="switch" aria-checked="false" id="marks"><span class="swl"></span><span class="swt" aria-hidden="true"><i></i></span></button>
 <h3 data-i="secLang"></h3><div class="langs" role="group"><button type="button" data-lang="nl" lang="nl">Nederlands</button><button type="button" data-lang="en" lang="en">English</button></div>
 <h3 data-i="secProgress"></h3><button type="button" class="wide" id="wipe" data-i="wipe"></button>
@@ -413,7 +413,7 @@ nl:{
   bc:"v.Chr.",
   // settings
   gear:"⚙️ Settings",settings:"Instellingen",close:"Sluiten",secSound:"Geluid",secView:"Weergave",secLang:"Taal",secProgress:"Voortgang",privacy:"Je voortgang wordt alleen in deze browser op dit apparaat bewaard.",
-  sound:"Geluid",volume:"Volume",muted:v=>`Gedempt (${v}%)`,volOff:"Uit (0%)",buzz:"📳 Trillen",anim:"Animaties",marks:"✓✗ tekens",
+  sound:"Geluid",volume:"Volume",muted:v=>`Gedempt (${v}%)`,volOff:"Uit (0%)",anim:"Animaties",marks:"✓✗ tekens",
   wipe:"🗑️ Voortgang wissen",wipeAsk:"Weet je zeker dat je al je voortgang wilt wissen? Je taal- en animatiekeuze blijven staan.",wipeYes:"Ja, wissen",cancel:"Annuleren",help:"❓ Uitleg",
   // uitleg
   introTitle:"Zo speel je TimeLeap",
@@ -470,7 +470,7 @@ en:{
   months:"January February March April May June July August September October November December".split(" "),
   bc:"BC",
   gear:"⚙️ Settings",settings:"Settings",close:"Close",secSound:"Sound",secView:"Display",secLang:"Language",secProgress:"Progress",privacy:"Your progress is only saved in this browser on this device.",
-  sound:"Sound",volume:"Volume",muted:v=>`Muted (${v}%)`,volOff:"Off (0%)",buzz:"📳 Vibration",anim:"Animations",marks:"✓✗ marks",
+  sound:"Sound",volume:"Volume",muted:v=>`Muted (${v}%)`,volOff:"Off (0%)",anim:"Animations",marks:"✓✗ marks",
   wipe:"🗑️ Erase progress",wipeAsk:"Are you sure you want to erase all your progress? Your language and animation settings are kept.",wipeYes:"Yes, erase",cancel:"Cancel",help:"❓ How to play",
   introTitle:"How to play TimeLeap",
   intro:["Put the cards in order from <b>old</b> to <b>new</b>. Drag them or use the arrows.","Era modes and Daily: 5 rounds, one mistake is game over. You get 1 hint.","Endless: one more card every round.","Build the timeline and Christmas: put cards in the right place. You have 3 lives.","Cards you get right go into your album. Records shows your achievements."],
@@ -1843,14 +1843,12 @@ function showAll(){
   $("#q").oninput=$("#per").onchange=filter;filter();
 }
 
-// ---- extra's: trillen, tekens, onthullen, confetti, rang, daily-reeks ----
-let buzz=get("tijdlijn_trillen",true),marks=get("tijdlijn_tekens",false);
+// ---- extra's: tekens, onthullen, confetti, rang, daily-reeks ----
+let marks=get("tijdlijn_tekens",false);
 function showExtras(){
-  setSwitch("#buzz",tx("buzz"),buzz);$("#buzz").hidden=!navigator.vibrate;
   setSwitch("#marks",tx("marks"),marks);
   document.documentElement.classList.toggle("marks",marks);
 }
-$("#buzz").onclick=()=>{buzz=!buzz;put("tijdlijn_trillen",buzz);showExtras()};
 $("#marks").onclick=()=>{marks=!marks;put("tijdlijn_tekens",marks);showExtras()};
 // wissen: taal en animaties blijven staan
 $("#wipe").onclick=()=>popup(tx("wipeAsk"),()=>{
@@ -1858,8 +1856,6 @@ $("#wipe").onclick=()=>popup(tx("wipeAsk"),()=>{
   location.reload();
 },tx("wipeYes"),tx("cancel"));
 showExtras();
-const basePlay=play;
-play=(n,w)=>{basePlay(n,w);if(buzz&&(n==="goed"||n==="fout"))try{navigator.vibrate?.(n==="goed"?40:[80,40,80])}catch(e){}};
 function confetti(){
   if(!moving)return;
   for(let i=0;i<60;i++){
